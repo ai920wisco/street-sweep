@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Street Sweep</title>
+<meta name="theme-color" content="#12372a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Street Sweep">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="view-drive" class="view">
+    <div id="map"></div>
+    <div id="sign" class="sign" hidden><b id="sign-dist"></b><span id="sign-text"></span></div>
+    <div id="warn" class="warn" hidden></div>
+    <div class="mapbtns"><button id="btn-locate" aria-label="Center on my location">◎</button><button id="btn-voice" aria-label="Voice directions" aria-pressed="true">Voice</button></div>
+    <div id="dock" class="dock"></div>
+  </section>
+  <section id="view-photos" class="view scroll" hidden></section>
+  <section id="view-export" class="view scroll" hidden></section>
+</main>
+<nav id="tabs">
+  <button data-view="drive" aria-current="page">Drive</button>
+  <button data-view="photos">Photos <span id="badge" hidden></span></button>
+  <button data-view="export">Export</button>
+</nav>
+<div id="routes" class="sheet" hidden></div>
+<div id="review" class="sheet" hidden></div>
+<div id="camera" hidden>
+  <video id="cam-video" autoplay playsinline muted></video>
+  <div class="cam-top"><button id="cam-close">Close</button><span id="cam-gps"></span></div>
+  <div class="cam-bottom"><p>Which side of the car is the house on?</p>
+    <div><button class="shoot" data-side="-90">◀ Left</button><button class="shoot" data-side="90">Right ▶</button></div></div>
+</div>
+<input id="file-camera" type="file" accept="image/*" capture="environment" hidden>
+<input id="file-import" type="file" accept="image/*" multiple hidden>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
